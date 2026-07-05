@@ -1,0 +1,162 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>School Management - Login</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins', sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            background:
+            linear-gradient(
+                rgba(0,0,0,0.45),
+                rgba(0,0,0,0.45)
+            ),
+            url("{% static 'school_image.jpg' %}");
+
+            background-size:cover;
+            background-position:center;
+            background-repeat:no-repeat;
+        }
+
+        .login-container{
+            width:400px;
+            padding:40px;
+            border-radius:25px;
+
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(15px);
+
+            border:1px solid rgba(255,255,255,0.2);
+
+            box-shadow:0 8px 32px rgba(0,0,0,0.35);
+
+            text-align:center;
+            color:white;
+        }
+
+        .login-container h2{
+            font-size:38px;
+            margin-bottom:10px;
+            font-weight:700;
+        }
+
+        .login-container p{
+            margin-bottom:30px;
+            color:#ddd;
+            font-size:14px;
+        }
+
+        .input-box{
+            width:100%;
+            padding:15px 20px;
+            margin-bottom:20px;
+            border:none;
+            outline:none;
+            border-radius:12px;
+
+            background:rgba(255,255,255,0.15);
+            color:white;
+            font-size:16px;
+
+            border:1px solid rgba(255,255,255,0.2);
+        }
+
+        .input-box::placeholder{
+            color:#ddd;
+        }
+
+        .login-btn{
+            width:100%;
+            padding:15px;
+            border:none;
+            border-radius:12px;
+            background:#23d81d;
+            color:white;
+            font-size:18px;
+            font-weight:600;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .login-btn:hover{
+            background:#23d81d;
+            transform:translateY(-3px);
+            box-shadow:0 8px 20px rgba(37,99,235,0.4);
+        }
+
+        .error{
+            color:#ffb4b4;
+            margin-top:15px;
+            font-size:14px;
+        }
+
+        .back-home{
+            display:block;
+            margin-top:20px;
+            color:white;
+            text-decoration:none;
+            opacity:0.8;
+        }
+
+        .back-home:hover{
+            opacity:1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <h2>Welcome Back</h2>
+        <p>Login to continue to School Management System</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input 
+                type="text" 
+                name="username" 
+                placeholder="Username"
+                class="input-box"
+            >
+
+            <input 
+                type="password" 
+                name="password" 
+                placeholder="Password"
+                class="input-box"
+            >
+
+            <button class="login-btn">
+                Login
+            </button>
+        </form>
+
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <a href="/" class="back-home">← Back to Home</a>
+
+    </div>
+
+</body>
+</html>

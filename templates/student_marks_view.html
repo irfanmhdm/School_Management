@@ -1,0 +1,224 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="marks-container">
+
+    <!-- Header -->
+    <div class="marks-header">
+        <h2>📚 My Marks</h2>
+        <p>View your exam results and performance</p>
+    </div>
+
+    <!-- Table Card -->
+    <div class="marks-card">
+
+        <table class="marks-table">
+
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Exam</th>
+                    <th>Marks</th>
+                    <th>Performance</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for m in marks %}
+                <tr>
+
+                    <td>
+                        <strong>{{ m.subject.name }}</strong>
+                    </td>
+
+                    <td>
+                        {% if m.exam_type %}
+                            {{ m.exam_type }}
+                        {% else %}
+                            Semester Exam
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <span class="mark-badge">
+                            {{ m.marks }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {% if m.marks >= 90 %}
+                            <span class="performance excellent">
+                                Excellent
+                            </span>
+
+                        {% elif m.marks >= 75 %}
+                            <span class="performance good">
+                                Good
+                            </span>
+
+                        {% elif m.marks >= 50 %}
+                            <span class="performance average">
+                                Average
+                            </span>
+
+                        {% else %}
+                            <span class="performance poor">
+                                Needs Improvement
+                            </span>
+                        {% endif %}
+                    </td>
+
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="empty-row">
+                        No marks available
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<style>
+
+*{
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Page */
+.marks-container{
+    padding: 35px;
+}
+
+/* Header */
+.marks-header{
+    margin-bottom: 25px;
+}
+
+.marks-header h2{
+    font-size: 34px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 5px;
+}
+
+.marks-header p{
+    color: #777;
+    font-size: 16px;
+}
+
+/* Card */
+.marks-card{
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+/* Table */
+.marks-table{
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0px;
+        
+}
+
+.marks-table thead{
+    background: #e6b225;
+}
+
+.marks-table thead th{
+    color: rgb(255, 255, 255);
+    text-align: left;
+    padding: 20px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.marks-table tbody tr{
+    border-bottom: 1px solid #eee;
+    transition: 0.2s ease;
+}
+
+.marks-table tbody tr:hover{
+    background: #f9fafb;
+}
+
+.marks-table td{
+    padding: 22px 20px;
+    font-size: 16px;
+    color: #222;
+}
+
+/* Marks Badge */
+.mark-badge{
+    background: #f4f4f5;
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-weight: 600;
+}
+
+/* Performance */
+.performance{
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.excellent{
+    background: #eafaf1;
+    color: #1f9254;
+}
+
+.good{
+    background: #eef4ff;
+    color: #2563eb;
+}
+
+.average{
+    background: #fff7e6;
+    color: #d97706;
+}
+
+.poor{
+    background: #fdecec;
+    color: #dc2626;
+}
+
+/* Empty */
+.empty-row{
+    text-align: center;
+    padding: 30px;
+    color: #777;
+}
+
+/* Mobile */
+@media(max-width:768px){
+
+    .marks-container{
+        padding: 20px;
+    }
+
+    .marks-header h2{
+        font-size: 28px;
+    }
+
+    .marks-table th,
+    .marks-table td{
+        padding: 15px;
+        font-size: 14px;
+    }
+}
+
+</style>
+
+{% endblock %}

@@ -1,0 +1,341 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="staff-page">
+
+    <!-- Header -->
+    <div class="page-header">
+        <h2>Staff Management</h2>
+        <p>Manage staff members and department monitors</p>
+    </div>
+
+    <!-- Search Card -->
+    <div class="search-card">
+
+        <form method="GET">
+
+            <input type="text"
+                   name="search"
+                   placeholder="Search staff..."
+                   value="{{ request.GET.search }}"
+                   class="search-input">
+
+            <button type="submit" class="search-btn">
+                Search
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Table -->
+    <div class="staff-table-card">
+
+        <table class="staff-table">
+
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Department</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for s in staff %}
+                <tr>
+
+                    <td class="staff-name">
+                        {{ s.user.username }}
+                    </td>
+
+                    <td>
+                        {{ s.department.name }}
+                    </td>
+
+                    <td class="action-buttons">
+
+                        <!-- Edit -->
+                        <a href="{% url 'edit_staff' s.id %}"
+                           class="edit-btn">
+                            Edit
+                        </a>
+
+                        <!-- Delete -->
+                        <a href="{% url 'delete_staff' s.id %}"
+                           class="delete-btn">
+                            Delete
+                        </a>
+
+                        <!-- Monitor -->
+                        {% if s.is_monitor %}
+
+                            <a href="{% url 'remove_monitor' s.id %}"
+                               class="monitor-remove-btn">
+                                Remove Monitor
+                            </a>
+
+                        {% else %}
+
+                            {% if s.department.id in monitor_departments %}
+
+                                <button class="monitor-disabled-btn" disabled>
+                                    Monitor Exists
+                                </button>
+
+                            {% else %}
+
+                                <a href="{% url 'make_monitor' s.id %}"
+                                   class="monitor-btn">
+                                    Make Monitor
+                                </a>
+
+                            {% endif %}
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="3" class="empty-row">
+                        No staff found
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<style>
+
+*{
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Page */
+.staff-page{
+    padding: 10px 5px;
+}
+
+/* Header */
+.page-header{
+    margin-bottom: 25px;
+}
+
+.page-header h2{
+    font-size: 40px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 6px;
+}
+
+.page-header p{
+    color: #8b8b8b;
+    font-size: 15px;
+}
+
+/* Search Card */
+.search-card{
+    background: white;
+    border-radius: 24px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border: 1px solid rgba(212,175,55,0.10);
+}
+
+.search-input{
+    width: 100%;
+    padding: 18px 20px;
+    border-radius: 18px;
+    border: 1px solid #e6e6e6;
+    background: #fcfcfc;
+    outline: none;
+    font-size: 15px;
+    margin-bottom: 18px;
+    transition: 0.3s ease;
+    width:900px;
+
+}
+
+.search-input:focus{
+    border-color: #d4af37;
+    box-shadow: 0 0 0 4px rgba(212,175,55,0.08);
+}
+
+/* Search Button */
+.search-btn{
+    border: none;
+    border-radius: 14px;
+    padding: 12px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    background: linear-gradient(to right, #d4af37, #b88917);
+    color: white;
+    transition: 0.3s ease;
+    height:60px;
+    width: 150px;;
+}
+
+.search-btn:hover{
+    transform: translateY(-2px);
+}
+
+/* Table Card */
+.staff-table-card{
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border: 1px solid rgba(212,175,55,0.10);
+}
+
+/* Table */
+.staff-table{
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Header */
+.staff-table thead{
+    background: linear-gradient(to right, #fffaf0, #f8f4e8);
+}
+
+.staff-table th{
+    padding: 24px 30px;
+    text-align: left;
+    font-size: 16px;
+    font-weight: 700;
+    color: #b88917;
+    border-bottom: 1px solid #f1ece0;
+}
+
+/* Body */
+.staff-table td{
+    padding: 24px 30px;
+    border-bottom: 1px solid #f5f5f5;
+    font-size: 15px;
+}
+
+.staff-table tr:hover{
+    background: #fffdf8;
+}
+
+.staff-name{
+    font-weight: 600;
+    color: #222;
+}
+
+/* Buttons */
+.action-buttons{
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.edit-btn,
+.delete-btn,
+.monitor-btn,
+.monitor-remove-btn,
+.monitor-disabled-btn{
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    transition: 0.3s ease;
+}
+
+/* Edit */
+.edit-btn{
+    background: #fff8e6;
+    color: #b88917;
+    border: 1px solid rgba(184,137,23,0.15);
+}
+
+.edit-btn:hover{
+    background: #d4af37;
+    color: white;
+}
+
+/* Delete */
+.delete-btn{
+    background: #fff5f5;
+    color: #dc2626;
+    border: 1px solid rgba(220,38,38,0.15);
+}
+
+.delete-btn:hover{
+    background: #dc2626;
+    color: white;
+}
+
+/* Make Monitor */
+.monitor-btn{
+    background: linear-gradient(to right, #d4af37, #b88917);
+    color: white;
+}
+
+.monitor-btn:hover{
+    transform: translateY(-2px);
+    color: white;
+}
+
+/* Remove Monitor */
+.monitor-remove-btn{
+    background: #111827;
+    color: white;
+}
+
+.monitor-remove-btn:hover{
+    background: #222;
+    color: white;
+}
+
+/* Disabled */
+.monitor-disabled-btn{
+    background: #f4f4f4;
+    color: #999;
+    cursor: not-allowed;
+}
+
+/* Empty */
+.empty-row{
+    text-align: center;
+    color: #999;
+    padding: 35px !important;
+}
+
+/* Mobile */
+@media(max-width:768px){
+
+    .page-header h2{
+        font-size: 28px;
+    }
+
+    .action-buttons{
+        flex-direction: column;
+    }
+
+    .staff-table th,
+    .staff-table td{
+        padding: 18px;
+    }
+}
+
+</style>
+
+{% endblock %}

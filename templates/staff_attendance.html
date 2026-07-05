@@ -1,0 +1,180 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="attendance-wrapper">
+
+    <!-- Header -->
+    <div class="attendance-header">
+        <h2>📅 Student Attendance</h2>
+        <p>Mark and manage student attendance records</p>
+    </div>
+
+    <!-- Attendance Card -->
+    <div class="attendance-card">
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <!-- Student -->
+            <div class="form-group">
+                <label>Select Student</label>
+
+                <select name="student" required>
+                    <option value="">
+                        Choose Student
+                    </option>
+
+                    {% for s in students %}
+                    <option value="{{ s.id }}">
+                        {{ s.user.username }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Date -->
+            <div class="form-group">
+                <label>Select Date</label>
+
+                <input type="date"
+                       name="date"
+                       required>
+            </div>
+
+            <!-- Status -->
+            <div class="form-group">
+                <label>Attendance Status</label>
+
+                <select name="status" required>
+                    <option value="Present">
+                         Present
+                    </option>
+
+                    <option value="Absent">
+                         Absent
+                    </option>
+                </select>
+            </div>
+
+            <!-- Button -->
+            <button type="submit" class="save-btn">
+                Save Attendance
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<style>
+
+*{
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Page */
+.attendance-wrapper{
+    padding: 35px;
+}
+
+/* Header */
+.attendance-header{
+    margin-bottom: 28px;
+}
+
+.attendance-header h2{
+    font-size: 38px;
+    font-weight: 700;
+    color: #2f2f2f;
+    margin-bottom: 5px;
+}
+
+.attendance-header p{
+    color: #7c7c7c;
+    font-size: 16px;
+}
+
+/* Card */
+.attendance-card{
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 24px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+/* Form Group */
+.form-group{
+    margin-bottom: 25px;
+}
+
+.form-group label{
+    display: block;
+    margin-bottom: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #555;
+}
+
+/* Inputs */
+.form-group select,
+.form-group input{
+    width: 100%;
+    padding: 16px 18px;
+    border: 1px solid #ddd;
+    border-radius: 14px;
+    background: #f9f8f6;
+    font-size: 16px;
+    transition: 0.3s ease;
+    outline: none;
+}
+
+/* Focus */
+.form-group select:focus,
+.form-group input:focus{
+    border-color: #9ba892;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(155,168,146,0.15);
+}
+
+/* Button */
+.save-btn{
+    background: #40b501;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.save-btn:hover{
+    background: #40b501;
+    transform: translateY(-2px);
+}
+
+/* Mobile */
+@media(max-width:768px){
+
+    .attendance-wrapper{
+        padding: 20px;
+    }
+
+    .attendance-header h2{
+        font-size: 30px;
+    }
+
+    .attendance-card{
+        padding: 25px;
+    }
+
+}
+
+</style>
+
+{% endblock %}

@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="notice-container">
+
+    <!-- Header -->
+    <div class="notice-header">
+        <h2>📢 Notices</h2>
+        <p>Latest announcements from Admin & Staff</p>
+    </div>
+
+    <!-- Notices Card -->
+    <div class="notice-card">
+
+        {% for notice in notices %}
+
+        <div class="notice-box">
+
+            <div class="notice-top">
+
+                <h3>
+                    {{ notice.title }}
+                </h3>
+
+                <span class="notice-type">
+                    {{ notice.notice_type|title }}
+                </span>
+
+            </div>
+
+            <p class="notice-content">
+                {{ notice.content }}
+            </p>
+
+            <div class="notice-date">
+                🕒 {{ notice.created_at }}
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-state">
+            <h3>No Notices Available</h3>
+            <p>There are currently no announcements.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<style>
+
+*{
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Page */
+.notice-container{
+    padding: 35px;
+}
+
+/* Header */
+.notice-header{
+    margin-bottom: 25px;
+}
+
+.notice-header h2{
+    font-size: 34px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 5px;
+}
+
+.notice-header p{
+    color: #777;
+    font-size: 16px;
+}
+
+/* Main Card */
+.notice-card{
+    background: white;
+    border-radius: 22px;
+    padding: 25px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+/* Notice Box */
+.notice-box{
+    background: #f9fafb;
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 20px;
+    border-left: 5px solid #111827;
+    transition: 0.3s ease;
+}
+
+.notice-box:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* Title + type */
+.notice-top{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.notice-top h3{
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #111;
+}
+
+/* Badge */
+.notice-type{
+    background: #111827;
+    color: white;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Content */
+.notice-content{
+    color: #444;
+    line-height: 1.8;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+/* Date */
+.notice-date{
+    color: #777;
+    font-size: 14px;
+}
+
+/* Empty state */
+.empty-state{
+    text-align: center;
+    padding: 40px;
+}
+
+.empty-state h3{
+    color: #111;
+}
+
+.empty-state p{
+    color: #777;
+}
+
+/* Mobile */
+@media(max-width:768px){
+
+    .notice-container{
+        padding: 20px;
+    }
+
+    .notice-header h2{
+        font-size: 28px;
+    }
+
+    .notice-top{
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .notice-top h3{
+        font-size: 18px;
+    }
+}
+
+</style>
+
+{% endblock %}

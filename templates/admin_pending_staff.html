@@ -1,0 +1,210 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="approval-page">
+
+    <div class="page-header">
+        <h2>Pending Staff Approvals</h2>
+        <p>Review and approve staff registration requests</p>
+    </div>
+
+    <div class="approval-card">
+
+        <table class="approval-table">
+
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for user in pending_staff %}
+                <tr>
+
+                    <td class="staff-name">
+                        {{ user.username }}
+                    </td>
+
+                    <td class="action-buttons">
+
+                        <a href="{% url 'approve_staff' user.id %}"
+                           class="approve-btn">
+                            Approve
+                        </a>
+
+                        <a href="{% url 'delete_staff_user' user.id %}"
+                           class="delete-btn">
+                            Delete
+                        </a>
+
+                    </td>
+
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="2" class="empty-row">
+                        No pending staff approvals
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<style>
+
+*{
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Page */
+.approval-page{
+    padding: 10px 5px;
+    
+}
+
+/* Header */
+.page-header{
+    margin-bottom: 25px;
+}
+
+.page-header h2{
+    font-size: 40px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 6px;
+}
+
+.page-header p{
+    color: #8b8b8b;
+    font-size: 15px;
+}
+
+/* Main Card */
+.approval-card{
+    background: #ffffff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border: 1px solid rgba(212,175,55,0.10);
+}
+
+/* Table */
+.approval-table{
+    width: 100%;
+    border-collapse: collapse;
+        margin-top: 0px;
+
+}
+
+/* Table Header */
+.approval-table thead{
+    background: linear-gradient(to right, #fffaf0, #f8f4e8);
+    
+}
+
+.approval-table th{
+    padding: 24px 30px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #e3a30d;
+    border-bottom: 1px solid #f1ece0;
+}
+
+/* Table Rows */
+.approval-table td{
+    padding: 22px 30px;
+    border-bottom: 1px solid #f5f5f5;
+    font-size: 15px;
+    color: #333;
+}
+
+.approval-table tr:hover{
+    background: #fffdf8;
+}
+
+/* Username */
+.staff-name{
+    font-weight: 600;
+    color: #222;
+}
+
+/* Buttons */
+.action-buttons{
+    display: flex;
+    gap: 12px;
+}
+
+/* Approve Button */
+.approve-btn{
+    text-decoration: none;
+    background: linear-gradient(to right, #d4af37, #b88917);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+    box-shadow: 0 4px 12px rgba(184,137,23,0.20);
+}
+
+.approve-btn:hover{
+    transform: translateY(-2px);
+    color: white;
+}
+
+/* Delete Button */
+.delete-btn{
+    text-decoration: none;
+    background: #fff5f5;
+    color: #dc2626;
+    padding: 10px 18px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid rgba(220,38,38,0.15);
+    transition: 0.3s ease;
+}
+
+.delete-btn:hover{
+    background: #dc2626;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Empty Row */
+.empty-row{
+    text-align: center;
+    color: #999;
+    padding: 35px !important;
+}
+
+/* Mobile */
+@media(max-width:768px){
+
+    .page-header h2{
+        font-size: 28px;
+    }
+
+    .action-buttons{
+        flex-direction: column;
+    }
+
+    .approval-table th,
+    .approval-table td{
+        padding: 18px;
+        
+    }
+}
+
+</style>
+
+{% endblock %}

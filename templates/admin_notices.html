@@ -1,0 +1,181 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="notice-page">
+
+    <!-- Header -->
+    <div class="page-header">
+        <h2>📢 Add Notice</h2>
+        <p>Create and publish notices for students and staff</p>
+    </div>
+
+    <!-- Notice Form Card -->
+    <div class="notice-card">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <!-- Title -->
+            <div class="input-group">
+
+                <label>
+                    Notice Title
+                </label>
+
+                <input
+                    type="text"
+                    name="title"
+                    placeholder="Enter notice title"
+                    required
+                    class="notice-input"
+                >
+
+            </div>
+
+            <!-- Content -->
+            <div class="input-group">
+
+                <label>
+                    Notice Content
+                </label>
+
+                <textarea
+                    name="content"
+                    rows="7"
+                    placeholder="Write notice content..."
+                    required
+                    class="notice-textarea"
+                ></textarea>
+
+            </div>
+
+            <!-- Button -->
+            <button
+                type="submit"
+                class="notice-btn"
+            >
+                Add Notice
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<style>
+
+*{
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Page */
+.notice-page{
+    padding: 10px 5px;
+}
+
+/* Header */
+.page-header{
+    margin-bottom: 25px;
+}
+
+.page-header h2{
+    font-size: 40px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 6px;
+}
+
+.page-header p{
+    color: #8b8b8b;
+    font-size: 15px;
+}
+
+/* Card */
+.notice-card{
+    background: white;
+    border-radius: 28px;
+    padding: 35px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border: 1px solid rgba(212,175,55,0.10);
+}
+
+/* Inputs */
+.input-group{
+    margin-bottom: 28px;
+}
+
+.input-group label{
+    display: block;
+    margin-bottom: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Input */
+.notice-input,
+.notice-textarea{
+    width: 100%;
+    border: 1px solid #ececec;
+    border-radius: 18px;
+    background: #fcfcfc;
+    padding: 18px 20px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+.notice-textarea{
+    resize: none;
+}
+
+/* Focus */
+.notice-input:focus,
+.notice-textarea:focus{
+    border-color: #d4af37;
+    box-shadow: 0 0 0 4px rgba(212,175,55,0.08);
+    background: #fff;
+}
+
+/* Button */
+.notice-btn{
+    border: none;
+    border-radius: 14px;
+    padding: 14px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+
+    background: linear-gradient(to right, #d4af37, #b88917);
+    color: white;
+
+    box-shadow: 0 4px 12px rgba(184,137,23,0.20);
+}
+
+.notice-btn:hover{
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+@media(max-width:768px){
+
+    .page-header h2{
+        font-size: 28px;
+    }
+
+    .notice-card{
+        padding: 24px;
+    }
+
+    .notice-input,
+    .notice-textarea{
+        padding: 16px;
+    }
+}
+
+</style>
+
+{% endblock %}

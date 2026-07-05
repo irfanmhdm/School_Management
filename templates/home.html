@@ -1,0 +1,115 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>School Management System</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins', sans-serif;
+        }
+
+        body{
+            background: linear-gradient(
+                rgba(0,0,0,0.35),
+                rgba(0,0,0,0.35)
+            ),
+            url("{% static 'school_image.jpg' %}");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Top welcome text */
+        .header{
+            text-align: center;
+            padding-top: 50px;
+        }
+
+        .header h1{
+            color: white;
+            font-size: 55px;
+            font-weight: 700;
+            text-shadow: 3px 3px 12px rgba(0,0,0,0.5);
+        }
+
+        .header p{
+            color: #f1f1f1;
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        /* Buttons section */
+.buttons{
+    position: absolute;
+    bottom: 120px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 25px;
+}
+
+.btn{
+    text-decoration: none;
+    padding: 16px 45px;
+    border-radius: 50px;
+    font-size: 20px;
+    font-weight: 600;
+    transition: 0.3s ease;
+    backdrop-filter: blur(0px);
+    border: 2px solid white;
+    color: white;
+    background: rgba(0, 0, 0, 0.15);
+}
+
+/* Login button */
+.login-btn{
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid white;
+    color: white;
+}
+
+.login-btn:hover{
+    background: white;
+    color: #111827;
+    transform: translateY(-4px);
+}
+
+/* Register button */
+.register-btn{
+    background: rgba(255,255,255,0.15);
+    border: 2px solid white;
+    color: white;
+}
+
+.register-btn:hover{
+    background: white;
+    color: #111827;
+    transform: translateY(-4px);
+}
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>School Management System</h1>
+        <p>Smart way to manage students, staff and academics</p>
+    </div>
+
+    <div class="buttons">
+        <a href="/login/" class="btn login-btn">Login</a>
+        <a href="/register/" class="btn register-btn">Register</a>
+    </div>
+
+</body>
+</html>

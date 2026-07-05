@@ -1,0 +1,260 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="staff-dashboard">
+
+    <!-- Header -->
+    <div class="dashboard-header">
+        <div>
+            <h2>👨‍🏫 Staff Dashboard</h2>
+            <p>Welcome back, <span>{{ user.username }}</span></p>
+        </div>
+    </div>
+
+    <!-- Quote -->
+    <div class="quote-box">
+        <h4>"A teacher affects eternity; no one can tell where their influence stops."</h4>
+        <p>Guide, inspire, and shape the future ✨</p>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+
+        <div class="stat-card students-card">
+            <div class="icon">🎓</div>
+            <h5>Total Students</h5>
+            <h3>{{ total_students }}</h3>
+        </div>
+
+        <div class="stat-card department-card">
+            <div class="icon">🏫</div>
+            <h5>Your Department</h5>
+            <h3>{{ department }}</h3>
+        </div>
+
+        <div class="stat-card notice-card">
+            <div class="icon">📢</div>
+            <h5>Total Notices</h5>
+            <h3>{{ total_notices }}</h3>
+        </div>
+
+    </div>
+
+    <!-- Student Table -->
+    <div class="table-card">
+
+        <div class="table-header">
+            <h4>📋 Students in Your Department</h4>
+        </div>
+
+        <table class="student-table">
+
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Roll No</th>
+                    <th>Department</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for s in students %}
+                <tr>
+                    <td>{{ s.user.username }}</td>
+                    <td>{{ s.roll_no }}</td>
+                    <td>{{ s.department.name }}</td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="3" class="empty-row">
+                        No students found
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<style>
+
+*{
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Main */
+.staff-dashboard{
+    padding: 35px;
+}
+
+/* Header */
+.dashboard-header h2{
+    font-size: 38px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 5px;
+}
+
+.dashboard-header p{
+    color: #666;
+    font-size: 18px;
+}
+
+.dashboard-header span{
+    font-weight: 600;
+    color: #111827;
+}
+
+/* Quote Box */
+.quote-box{
+    background: linear-gradient(135deg, #f8f6f2, #ece7df);
+    padding: 28px;
+    border-radius: 22px;
+    margin: 25px 0;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+}
+
+.quote-box h4{
+    font-size: 24px;
+    color: #2d2d2d;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.quote-box p{
+    color: #777;
+    margin: 0;
+}
+
+/* Stats Grid */
+.stats-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 30px;
+}
+
+/* Card */
+.stat-card{
+    background: white;
+    border-radius: 22px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.07);
+    transition: 0.3s ease;
+}
+
+.stat-card:hover{
+    transform: translateY(-6px);
+}
+
+/* Different card top borders */
+.students-card{
+    border-top: 5px solid #222;
+}
+
+.department-card{
+    border-top: 5px solid #6b7280;
+}
+
+.notice-card{
+    border-top: 5px solid #444;
+}
+
+/* Icon */
+.icon{
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+/* Text */
+.stat-card h5{
+    color: #777;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.stat-card h3{
+    font-size: 34px;
+    font-weight: 700;
+    color: #111827;
+}
+
+/* Table Card */
+.table-card{
+    background: white;
+    border-radius: 24px;
+    padding: 25px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.06);
+}
+
+.table-header h4{
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* Table */
+.student-table{
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+.student-table thead{
+    background: #111827;
+    color: white;
+}
+
+.student-table th{
+    padding: 18px;
+    text-align: left;
+    font-size: 16px;
+}
+
+.student-table td{
+    padding: 18px;
+    border-bottom: 1px solid #eee;
+    font-size: 15px;
+}
+
+.student-table tbody tr:hover{
+    background: #f9fafb;
+}
+
+.empty-row{
+    text-align: center;
+    color: #888;
+}
+
+/* Mobile */
+@media(max-width:900px){
+
+    .stats-grid{
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-header h2{
+        font-size: 30px;
+    }
+
+    .quote-box h4{
+        font-size: 20px;
+    }
+
+    .student-table{
+        display: block;
+        overflow-x: auto;
+    }
+}
+
+</style>
+
+{% endblock %}

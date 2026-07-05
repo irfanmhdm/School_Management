@@ -1,0 +1,195 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="profile-container">
+
+    <div class="profile-header">
+        <h2>My Profile</h2>
+        <p>Student Information</p>
+    </div>
+
+    <div class="profile-card">
+
+        <div class="profile-grid">
+
+            <div class="profile-item">
+                <label>Username</label>
+                <p>{{ student.user.username }}</p>
+            </div>
+
+            <div class="profile-item">
+                <label>Department</label>
+                <p>{{ student.department.name }}</p>
+            </div>
+
+            <div class="profile-item">
+                <label>Roll Number</label>
+                <p>{{ student.roll_no }}</p>
+            </div>
+
+            <div class="profile-item">
+                <label>Age</label>
+                <p>{{ student.age }}</p>
+            </div>
+
+            <div class="profile-item">
+                <label>Phone</label>
+                <p>{{ student.phone }}</p>
+            </div>
+
+            <div class="profile-item">
+                <label>Email</label>
+                <p>{{ student.email }}</p>
+            </div>
+
+            <div class="profile-item">
+                <label>Father Name</label>
+                <p>{{ student.father_name }}</p>
+            </div>
+
+            <div class="profile-item">
+                <label>Mother Name</label>
+                <p>{{ student.mother_name }}</p>
+            </div>
+
+        </div>
+
+        <!-- Address -->
+        <div class="address-box">
+            <label>Address</label>
+            <p>{{ student.address }}</p>
+        </div>
+
+        <!-- Button -->
+        <a href="{% url 'edit_student_profile' %}" class="edit-btn">
+            Edit Profile
+        </a>
+
+    </div>
+
+</div>
+
+<style>
+
+*{
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Page */
+.profile-container{
+    padding: 35px;
+}
+
+/* Header */
+.profile-header{
+    margin-bottom: 25px;
+}
+
+.profile-header h2{
+    font-size: 34px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 5px;
+}
+
+.profile-header p{
+    color: #777;
+    font-size: 16px;
+}
+
+/* Main Card */
+.profile-card{
+    background: white;
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+/* Grid */
+.profile-grid{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+}
+
+/* Each item */
+.profile-item{
+    background: #f8f9fb;
+    padding: 18px;
+    border-radius: 14px;
+}
+
+.profile-item label{
+    display: block;
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.profile-item p{
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    color: #111;
+}
+
+/* Address */
+.address-box{
+    margin-top: 25px;
+    background: #f8f9fb;
+    padding: 20px;
+    border-radius: 14px;
+}
+
+.address-box label{
+    display: block;
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.address-box p{
+    margin: 0;
+    color: #111;
+    font-size: 16px;
+}
+
+/* Button */
+.edit-btn{
+    display: inline-block;
+    margin-top: 25px;
+    text-decoration: none;
+    background: #111;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.edit-btn:hover{
+    background: #333;
+    transform: translateY(-2px);
+    color: white;
+}
+
+/* Mobile */
+@media(max-width:768px){
+
+    .profile-grid{
+        grid-template-columns: 1fr;
+    }
+
+    .profile-container{
+        padding: 20px;
+    }
+
+    .profile-header h2{
+        font-size: 28px;
+    }
+}
+
+</style>
+
+{% endblock %}

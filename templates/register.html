@@ -1,0 +1,260 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Register</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins', sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:40px;
+
+            background:
+            linear-gradient(
+                rgba(0,0,0,0.45),
+                rgba(0,0,0,0.45)
+            ),
+            url("{% static 'school_image.jpg' %}");
+
+            background-size:cover;
+            background-position:center;
+            background-repeat:no-repeat;
+        }
+
+        .register-card{
+            width:550px;
+            padding:40px;
+            border-radius:25px;
+
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+
+            border:1px solid rgba(255,255,255,0.15);
+
+            box-shadow:0 8px 32px rgba(0,0,0,0.35);
+        }
+
+        h2{
+            text-align:center;
+            color:white;
+            font-size:40px;
+            margin-bottom:30px;
+            font-weight:700;
+        }
+
+        .input-box{
+            width:100%;
+            padding:15px 18px;
+            margin-bottom:16px;
+            border-radius:12px;
+            border:1px solid rgba(255,255,255,0.2);
+            background:rgba(255,255,255,0.12);
+            color:white;
+            outline:none;
+            font-size:16px;
+        }
+
+        .input-box::placeholder{
+            color:#ddd;
+        }
+
+        select.input-box{
+            color:white;
+        }
+
+        select option{
+            color:black;
+        }
+
+        textarea{
+            resize:none;
+            min-height:100px;
+        }
+
+        .register-btn{
+            width:100%;
+            padding:16px;
+            border:none;
+            border-radius:12px;
+            background:#090909;
+            color:white;
+            font-size:18px;
+            font-weight:600;
+            cursor:pointer;
+            transition:0.3s;
+            margin-top:10px;
+        }
+
+        .register-btn:hover{
+            background:#fdfdfd;
+            transform:translateY(-3px);
+            box-shadow:0 8px 20px rgba(104, 104, 105, 0.4);
+            color:#090909;
+        }
+
+        .error{
+            background:rgba(255,0,0,0.2);
+            color:#ffd5d5;
+            padding:12px;
+            border-radius:10px;
+            margin-bottom:15px;
+            text-align:center;
+        }
+
+        @media(max-width:650px){
+            .register-card{
+                width:100%;
+                padding:30px;
+            }
+        }
+
+         .back-home{
+            display:block;
+            margin-top:20px;
+            color:white;
+            text-decoration:none;
+            opacity:0.8;
+            margin-left: 160px;
+        }
+
+        .back-home:hover{
+            opacity:1;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="register-card">
+
+    <h2>Create Account</h2>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <!-- USERNAME -->
+        <input type="text" name="username"
+               class="input-box"
+               placeholder="Username" required>
+
+        <!-- PASSWORD -->
+        <input type="password" name="password"
+               class="input-box"
+               placeholder="Password" required>
+
+        <!-- ROLE -->
+        <select name="role" id="role" class="input-box">
+            <option value="student">Student</option>
+            <option value="staff">Staff</option>
+        </select>
+
+        <!-- DEPARTMENT -->
+        <select name="department" class="input-box">
+            {% for d in departments %}
+            <option value="{{ d.id }}">{{ d.name }}</option>
+            {% endfor %}
+        </select>
+
+        <!-- STUDENT -->
+        <div id="studentFields">
+
+            <input type="number" name="age"
+                   class="input-box"
+                   placeholder="Age">
+
+            <input type="text" name="phone"
+                   class="input-box"
+                   placeholder="Phone">
+
+            <input type="email" name="email"
+                   class="input-box"
+                   placeholder="Email">
+
+            <input type="text" name="father_name"
+                   class="input-box"
+                   placeholder="Father Name">
+
+            <input type="text" name="mother_name"
+                   class="input-box"
+                   placeholder="Mother Name">
+
+            <textarea name="address"
+                      class="input-box"
+                      placeholder="Address"></textarea>
+
+        </div>
+
+        <!-- STAFF -->
+        <div id="staffFields" style="display:none;">
+
+            <input type="text" name="staff_phone"
+                   class="input-box"
+                   placeholder="Phone">
+
+            <input type="email" name="staff_email"
+                   class="input-box"
+                   placeholder="Email">
+
+            <input type="text" name="degree"
+                   class="input-box"
+                   placeholder="Degree">
+
+            <input type="number" name="experience"
+                   class="input-box"
+                   placeholder="Experience (Years)">
+
+            <textarea name="staff_address"
+                      class="input-box"
+                      placeholder="Address"></textarea>
+
+        </div>
+
+        <button class="register-btn">
+            Register
+        </button>
+
+        <a href="/" class="back-home">← Back to Home</a>
+
+
+    </form>
+
+</div>
+
+<!-- JS SWITCH -->
+<script>
+document.getElementById('role').addEventListener('change', function () {
+
+    if (this.value === 'student') {
+        document.getElementById('studentFields').style.display = 'block';
+        document.getElementById('staffFields').style.display = 'none';
+    } 
+    
+    else {
+        document.getElementById('studentFields').style.display = 'none';
+        document.getElementById('staffFields').style.display = 'block';
+    }
+});
+</script>
+
+</body>
+</html>

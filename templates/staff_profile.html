@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="profile-wrapper">
+
+    <div class="profile-card">
+
+        <div class="profile-header">
+            <h2>👨‍🏫 Staff Profile</h2>
+            <p>Your professional information</p>
+        </div>
+
+        <div class="profile-grid">
+
+            <div class="profile-item">
+                <label>Username</label>
+                <p>{{ staff.user.username }}</p>
+            </div>
+
+            <div class="profile-item">
+                <label>Department</label>
+                <p>{{ staff.department.name }}</p>
+            </div>
+
+            <div class="profile-item">
+                <label>Email</label>
+                <p>{{ staff.email }}</p>
+            </div>
+
+            <div class="profile-item">
+                <label>Phone</label>
+                <p>{{ staff.phone }}</p>
+            </div>
+
+            <div class="profile-item">
+                <label>Degree</label>
+                <p>{{ staff.degree }}</p>
+            </div>
+
+            <div class="profile-item">
+                <label>Experience</label>
+                <p>{{ staff.experience }} years</p>
+            </div>
+
+        </div>
+
+        <!-- Address -->
+        <div class="address-box">
+            <label>Address</label>
+            <p>{{ staff.address }}</p>
+        </div>
+
+    </div>
+
+</div>
+
+
+<style>
+
+*{
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Page */
+.profile-wrapper{
+    padding: 35px;
+}
+
+/* Main Card */
+.profile-card{
+    background: #eaeeee;
+    border-radius: 24px;
+    padding: 35px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+}
+
+/* Header */
+.profile-header{
+    margin-bottom: 30px;
+}
+
+.profile-header h2{
+    font-size: 36px;
+    font-weight: 700;
+    color: #2f2f2f;
+    margin-bottom: 6px;
+}
+
+.profile-header p{
+    color: #7b7b7b;
+    font-size: 15px;
+}
+
+/* Grid */
+.profile-grid{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+/* Profile Box */
+.profile-item{
+    background: #f7f5f2;
+    border-radius: 18px;
+    padding: 22px;
+    transition: 0.25s ease;
+}
+
+.profile-item:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+}
+
+/* Labels */
+.profile-item label{
+    display: block;
+    font-size: 14px;
+    color: #7c7c7c;
+    margin-bottom: 8px;
+}
+
+/* Value */
+.profile-item p{
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: #2d2d2d;
+}
+
+/* Address */
+.address-box{
+    margin-top: 28px;
+    background: #f7f5f2;
+    border-radius: 18px;
+    padding: 22px;
+}
+
+.address-box label{
+    display: block;
+    font-size: 14px;
+    color: #7c7c7c;
+    margin-bottom: 10px;
+}
+
+.address-box p{
+    margin: 0;
+    font-size: 18px;
+    color: #2f2f2f;
+    font-weight: 500;
+}
+
+/* Mobile */
+@media(max-width:768px){
+
+    .profile-wrapper{
+        padding: 20px;
+    }
+
+    .profile-grid{
+        grid-template-columns: 1fr;
+    }
+
+    .profile-header h2{
+        font-size: 30px;
+    }
+
+    .profile-item p{
+        font-size: 18px;
+    }
+}
+
+</style>
+
+{% endblock %}

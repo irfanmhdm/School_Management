@@ -1,0 +1,240 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="admin-container">
+
+    <!-- Header -->
+    <div class="dashboard-header">
+        <div>
+            <span class="small-text">ADMIN PANEL</span>
+            <h1>Admin Dashboard</h1>
+            <p>Manage students, staff, departments and analytics</p>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+
+        <div class="stat-box">
+            <h5>Total Students</h5>
+            <h2>{{ students_count }}</h2>
+        </div>
+
+        <div class="stat-box">
+            <h5>Total Staff</h5>
+            <h2>{{ staff_count }}</h2>
+        </div>
+
+        <div class="stat-box">
+            <h5>Departments</h5>
+            <h2>{{ department_count }}</h2>
+        </div>
+
+        <div class="stat-box">
+            <h5>Total Users</h5>
+            <h2>{{ user_count }}</h2>
+        </div>
+
+    </div>
+
+    <!-- Chart -->
+    <div class="chart-section">
+        <div class="chart-header">
+            <h3>Students per Department</h3>
+        </div>
+
+        <canvas id="deptChart"></canvas>
+    </div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const labels = JSON.parse('{{ labels|escapejs }}');
+    const data = JSON.parse('{{ data|escapejs }}');
+
+    const ctx = document.getElementById('deptChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Students',
+                data: data,
+                backgroundColor: '#d4af37',
+                borderRadius: 6,
+                borderSkipped: false
+            }]
+        },
+        options: {
+            plugins: {
+                legend: {
+                    labels: {
+                        color: '#d4af37'
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    ticks: {
+                        color: '#d4af37'
+                    },
+                    grid: {
+                        color: 'rgba(212,175,55,0.08)'
+                    }
+                },
+                y: {
+                    ticks: {
+                        color: '#d4af37'
+                    },
+                    grid: {
+                        color: 'rgba(212,175,55,0.08)'
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Main Page */
+.admin-container{
+    min-height: 100vh;
+    padding: 40px;
+    background: linear-gradient(to bottom, #faf8f3, #f6f2ea);
+    border-radius: 24px;
+}
+
+/* Header */
+.dashboard-header{
+    margin-bottom: 45px;
+}
+
+.small-text{
+    color: #b88917;
+    font-size: 14px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.dashboard-header h1{
+    font-size: 52px;
+    font-weight: 600;
+    color: #1d1d1d;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.dashboard-header p{
+    color: #777;
+    font-size: 16px;
+}
+
+/* Cards Grid */
+.stats-grid{
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 24px;
+    margin-bottom: 35px;
+}
+
+/* Premium Cards */
+.stat-box{
+    background: rgba(255,255,255,0.8);
+    border: 1px solid rgba(184,137,23,0.18);
+    border-radius: 28px;
+    padding: 32px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 25px rgba(184,137,23,0.08);
+    transition: 0.3s ease;
+}
+
+.stat-box:hover{
+    transform: translateY(-6px);
+    border-color: #d4af37;
+    box-shadow: 0 12px 30px rgba(184,137,23,0.16);
+}
+
+.stat-box h5{
+    color: #777;
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 14px;
+}
+
+.stat-box h2{
+    color: #b88917;
+    font-size: 42px;
+    font-weight: 700;
+}
+
+/* Chart Section */
+.chart-section{
+    background: rgba(255,255,255,0.85);
+    border: 1px solid rgba(184,137,23,0.18);
+    border-radius: 28px;
+    padding: 35px;
+    box-shadow: 0 8px 25px rgba(184,137,23,0.08);
+}
+
+.chart-header{
+    margin-bottom: 25px;
+}
+
+.chart-header h3{
+    color: #222;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+/* Luxury gold line */
+.chart-section::before{
+    content: "";
+    display: block;
+    width: 70px;
+    height: 4px;
+    border-radius: 20px;
+    background: linear-gradient(to right, #d4af37, #f3d37a);
+    margin-bottom: 20px;
+}
+
+/* Mobile */
+@media(max-width:1100px){
+
+    .stats-grid{
+        grid-template-columns: repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:768px){
+
+    .admin-container{
+        padding: 20px;
+    }
+
+    .dashboard-header h1{
+        font-size: 38px;
+    }
+
+    .stats-grid{
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style>
+
+{% endblock %}

@@ -1,0 +1,295 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="department-page">
+
+    <!-- Header -->
+    <div class="page-header">
+        <h2>Departments</h2>
+        <p>Manage departments and subjects</p>
+    </div>
+
+    <!-- Add Department Form -->
+    <div class="department-form-card">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="text"
+                   name="name"
+                   placeholder="Department name"
+                   required
+                   class="department-input">
+
+            <button class="add-btn">
+                Add Department
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Department Table -->
+    <div class="department-table-card">
+
+        <table class="department-table">
+
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for d in departments %}
+                <tr>
+
+                    <td class="dept-name">
+                        {{ d.name }}
+                    </td>
+
+                    <td class="action-buttons">
+
+                        <a href="{% url 'edit_department' d.id %}"
+                           class="edit-btn">
+                           Edit
+                        </a>
+
+                        <a href="{% url 'delete_department' d.id %}"
+                           class="delete-btn">
+                           Delete
+                        </a>
+
+                        <a href="{% url 'manage_subjects' d.id %}"
+                           class="subject-btn">
+                           Subjects
+                        </a>
+
+                    </td>
+
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="2" class="empty-row">
+                        No departments available
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<style>
+
+*{
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Page */
+.department-page{
+    padding: 10px 5px;
+}
+
+/* Header */
+.page-header{
+    margin-bottom: 25px;
+}
+
+.page-header h2{
+    font-size: 40px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 6px;
+}
+
+.page-header p{
+    color: #8b8b8b;
+    font-size: 15px;
+}
+
+/* Form Card */
+.department-form-card{
+    background: white;
+    border-radius: 24px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border: 1px solid rgba(212,175,55,0.10);
+}
+
+/* Input */
+.department-input{
+    width: 100%;
+    padding: 18px 20px;
+    border-radius: 18px;
+    border: 1px solid #e6e6e6;
+    background: #fcfcfc;
+    outline: none;
+    font-size: 15px;
+    transition: 0.3s ease;
+    margin-bottom: 18px;
+        width: 900px;
+
+}
+
+.department-input:focus{
+    border-color: #d4af37;
+    box-shadow: 0 0 0 4px rgba(212,175,55,0.08);
+}
+
+/* Add Button */
+.add-btn{
+    border: none;
+    border-radius: 14px;
+    padding: 12px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+    background: linear-gradient(to right, #d4af37, #b88917);
+    color: white;
+    box-shadow: 0 4px 12px rgba(184,137,23,0.20);
+    height:60px;
+}
+
+.add-btn:hover{
+    transform: translateY(-2px);
+}
+
+/* Table Card */
+.department-table-card{
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border: 1px solid rgba(212,175,55,0.10);
+}
+
+/* Table */
+.department-table{
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Table Header */
+.department-table thead{
+    background: linear-gradient(to right, #fffaf0, #f8f4e8);
+}
+
+.department-table th{
+    padding: 24px 30px;
+    text-align: left;
+    font-size: 16px;
+    font-weight: 700;
+    color: #b88917;
+    border-bottom: 1px solid #f1ece0;
+}
+
+/* Table Row */
+.department-table td{
+    padding: 24px 30px;
+    border-bottom: 1px solid #f5f5f5;
+    font-size: 15px;
+}
+
+.department-table tr:hover{
+    background: #fffdf8;
+}
+
+.dept-name{
+    font-weight: 600;
+    color: #222;
+}
+
+/* Buttons */
+.action-buttons{
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.edit-btn,
+.delete-btn,
+.subject-btn{
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+/* Edit */
+.edit-btn{
+    background: #fff8e6;
+    color: #b88917;
+    border: 1px solid rgba(184,137,23,0.15);
+}
+
+.edit-btn:hover{
+    background: #d4af37;
+    color: white;
+}
+
+/* Delete */
+.delete-btn{
+    background: #fff5f5;
+    color: #dc2626;
+    border: 1px solid rgba(220,38,38,0.15);
+}
+
+.delete-btn:hover{
+    background: #dc2626;
+    color: white;
+}
+
+/* Subjects */
+.subject-btn{
+    background: linear-gradient(to right, #d4af37, #b88917);
+    color: white;
+    box-shadow: 0 4px 12px rgba(184,137,23,0.20);
+}
+
+.subject-btn:hover{
+    transform: translateY(-2px);
+    color: white;
+}
+
+/* Empty */
+.empty-row{
+    text-align: center;
+    color: #999;
+    padding: 35px !important;
+}
+
+/* Responsive */
+@media(max-width:768px){
+
+    .page-header h2{
+        font-size: 28px;
+    }
+
+    .action-buttons{
+        flex-direction: column;
+    }
+
+    .department-table th,
+    .department-table td{
+        padding: 18px;
+    }
+
+    .department-input{
+        padding: 15px;
+    }
+}
+
+</style>
+
+{% endblock %}

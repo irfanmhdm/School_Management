@@ -1,0 +1,206 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="marks-wrapper">
+
+    <!-- Header -->
+    <div class="marks-header">
+        <h2>📝 Enter Student Marks</h2>
+        <p>Add marks for students based on exams and subjects</p>
+    </div>
+
+    <!-- Card -->
+    <div class="marks-card">
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <!-- Student -->
+            <div class="form-group">
+                <label>Select Student</label>
+
+                <select name="student" required>
+                    <option value="">
+                        Select Student
+                    </option>
+
+                    {% for s in students %}
+                    <option value="{{ s.id }}">
+                        {{ s.user.username }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Subject -->
+            <div class="form-group">
+                <label>Select Subject</label>
+
+                <select name="subject" required>
+                    <option value="">
+                        Select Subject
+                    </option>
+
+                    {% for sub in subjects %}
+                    <option value="{{ sub.id }}">
+                        {{ sub.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Exam Type -->
+            <div class="form-group">
+                <label>Exam Type</label>
+
+                <select name="exam_type" required>
+                    <option value="Internal 1">
+                        Internal 1
+                    </option>
+
+                    <option value="Internal 2">
+                        Internal 2
+                    </option>
+
+                    <option value="Model Exam">
+                        Model Exam
+                    </option>
+
+                    <option value="Semester">
+                        Semester
+                    </option>
+                </select>
+            </div>
+
+            <!-- Marks -->
+            <div class="form-group">
+                <label>Marks</label>
+
+                <input type="number"
+                       name="marks"
+                       placeholder="Enter Marks"
+                       required>
+            </div>
+
+            <!-- Button -->
+            <button type="submit" class="save-btn">
+                Save Marks
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<style>
+
+*{
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Page */
+.marks-wrapper{
+    padding: 35px;
+}
+
+/* Header */
+.marks-header{
+    margin-bottom: 28px;
+}
+
+.marks-header h2{
+    font-size: 38px;
+    font-weight: 700;
+    color: #2f2f2f;
+    margin-bottom: 5px;
+}
+
+.marks-header p{
+    color: #7a7a7a;
+    font-size: 16px;
+}
+
+/* Card */
+.marks-card{
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 24px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+/* Form Group */
+.form-group{
+    margin-bottom: 25px;
+}
+
+.form-group label{
+    display: block;
+    margin-bottom: 10px;
+    color: #555;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* Inputs */
+.form-group select,
+.form-group input{
+    width: 100%;
+    padding: 16px 18px;
+    border: 1px solid #ddd;
+    border-radius: 14px;
+    background: #f9f8f6;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+/* Focus Effect */
+.form-group select:focus,
+.form-group input:focus{
+    border-color: #b4a892;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(180,168,146,0.15);
+}
+
+/* Button */
+.save-btn{
+    background: #40b501;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.save-btn:hover{
+    background: #40b501;
+    transform: translateY(-2px);
+}
+
+/* Mobile */
+@media(max-width:768px){
+
+    .marks-wrapper{
+        padding: 20px;
+    }
+
+    .marks-header h2{
+        font-size: 30px;
+    }
+
+    .marks-card{
+        padding: 25px;
+    }
+
+}
+
+</style>
+
+{% endblock %}

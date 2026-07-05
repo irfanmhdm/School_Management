@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Edit Department</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="name" value="{{ dept.name }}" required>
+    <button class="btn btn-success" style = "background-color : rgb(222, 193, 31)">Update</button>
+</form>
+
+{% endblock %}

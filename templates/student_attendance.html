@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="attendance-container">
+
+    <!-- Header -->
+    <div class="attendance-header">
+        <h2>📊 My Attendance</h2>
+        <p>Track your attendance records</p>
+    </div>
+
+    <!-- Attendance Card -->
+    <div class="attendance-card">
+
+        <table class="attendance-table">
+
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for a in attendance %}
+                <tr>
+                    <td>{{ a.date }}</td>
+
+                    <td>
+                        {% if a.status == "Present" %}
+                            <span class="status present">
+                                Present
+                            </span>
+                        {% else %}
+                            <span class="status absent">
+                                Absent
+                            </span>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="2" class="empty-row">
+                        No attendance records found
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<style>
+
+*{
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Page */
+.attendance-container{
+    padding: 35px;
+}
+
+/* Header */
+.attendance-header{
+    margin-bottom: 25px;
+}
+
+.attendance-header h2{
+    font-size: 34px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 5px;
+}
+
+.attendance-header p{
+    color: #777;
+    font-size: 16px;
+}
+
+/* Card */
+.attendance-card{
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+/* Table */
+.attendance-table{
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0px;
+}
+
+.attendance-table thead{
+    background: #111827;
+}
+
+.attendance-table thead th{
+    color: white;
+    text-align: left;
+    padding: 20px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.attendance-table tbody tr{
+    border-bottom: 1px solid #eee;
+    transition: 0.2s ease;
+}
+
+.attendance-table tbody tr:hover{
+    background: #f9fafb;
+}
+
+.attendance-table td{
+    padding: 22px 20px;
+    font-size: 16px;
+    color: #222;
+}
+
+/* Status badges */
+.status{
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.present{
+    background: #eafaf1;
+    color: #1f9254;
+}
+
+.absent{
+    background: #fdecec;
+    color: #d63031;
+}
+
+/* Empty row */
+.empty-row{
+    text-align: center;
+    padding: 30px;
+    color: #777;
+}
+
+/* Mobile */
+@media(max-width:768px){
+
+    .attendance-container{
+        padding: 20px;
+    }
+
+    .attendance-header h2{
+        font-size: 28px;
+    }
+
+    .attendance-table th,
+    .attendance-table td{
+        padding: 15px;
+        font-size: 14px;
+    }
+}
+
+</style>
+
+{% endblock %}

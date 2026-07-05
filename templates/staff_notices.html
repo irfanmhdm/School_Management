@@ -1,0 +1,259 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="notice-wrapper">
+
+    <!-- Header -->
+    <div class="notice-header">
+        <h2>📢 Notices</h2>
+        <p>Create and manage department notices for students</p>
+    </div>
+
+    <!-- Add Notice Card -->
+    <div class="notice-form-card">
+
+        <h4>Add Notice</h4>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+                <input type="text"
+                       name="title"
+                       placeholder="Enter Notice Title"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <textarea name="content"
+                          rows="5"
+                          placeholder="Write your notice here..."
+                          required></textarea>
+            </div>
+
+            <button type="submit" class="post-btn">
+                Post Notice
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- Notices List -->
+    <div class="notices-section">
+
+        {% for n in notices %}
+
+        <div class="notice-card">
+
+            <div class="notice-top">
+                <h4>{{ n.title }}</h4>
+
+                <span class="posted-by">
+                    {{ n.created_by.username }}
+                </span>
+            </div>
+
+            <p class="notice-content">
+                {{ n.content }}
+            </p>
+
+            <div class="notice-footer">
+                Posted by {{ n.created_by.username }}
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-card">
+            <h4>No notices available</h4>
+            <p>Notices posted by staff or admin will appear here.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+<style>
+
+*{
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Page */
+.notice-wrapper{
+    padding: 35px;
+}
+
+/* Header */
+.notice-header{
+    margin-bottom: 30px;
+}
+
+.notice-header h2{
+    font-size: 38px;
+    font-weight: 700;
+    color: #2d2d2d;
+    margin-bottom: 5px;
+}
+
+.notice-header p{
+    color: #777;
+    font-size: 15px;
+}
+
+/* Form Card */
+.notice-form-card{
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 35px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    margin-bottom: 30px;
+}
+
+.notice-form-card h4{
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+/* Inputs */
+.form-group{
+    margin-bottom: 20px;
+}
+
+.form-group input,
+.form-group textarea{
+    width: 100%;
+    padding: 18px;
+    border: 1px solid #ddd;
+    border-radius: 16px;
+    background: #f8f8f6;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus{
+    border-color: #c3b091;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(195,176,145,0.15);
+}
+
+/* Button */
+.post-btn{
+    border: none;
+    background: #8b7d6b;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.post-btn:hover{
+    background: #776a59;
+    transform: translateY(-2px);
+}
+
+/* Notice Cards */
+.notice-card{
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    border-left: 5px solid #c3b091;
+}
+
+/* Top section */
+.notice-top{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.notice-top h4{
+    margin: 0;
+    font-size: 22px;
+    color: #2d2d2d;
+    font-weight: 600;
+}
+
+/* Username tag */
+.posted-by{
+    background: #f4efe8;
+    color: #7a6750;
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Notice text */
+.notice-content{
+    font-size: 16px;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+/* Footer */
+.notice-footer{
+    color: #999;
+    font-size: 14px;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+
+/* Empty state */
+.empty-card{
+    background: white;
+    border-radius: 20px;
+    text-align: center;
+    padding: 50px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.empty-card h4{
+    color: #444;
+    margin-bottom: 10px;
+}
+
+.empty-card p{
+    color: #888;
+}
+
+/* Mobile */
+@media(max-width:768px){
+
+    .notice-wrapper{
+        padding: 20px;
+    }
+
+    .notice-header h2{
+        font-size: 30px;
+    }
+
+    .notice-top{
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+}
+
+</style>
+
+{% endblock %}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>School System</title>
+
+    {% load static %}
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <h4>School System</h4>
+
+    <a href="{% url 'home' %}">Home</a>
+
+    <!-- ADMIN -->
+    {% if user.role == 'admin' %}
+        <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+        <a href="{% url 'students' %}">Students</a>
+        <a href="{% url 'admin_pending_staff' %}">Staff Approval</a>
+        <a href="{% url 'admin_departments' %}">Departments</a>
+        <a href="{% url 'admin_staff' %}">Staff</a>
+        <a href="{% url 'admin_notices' %}">Notices</a>
+    {% endif %}
+
+    <!-- STAFF -->
+    {% if user.role == 'staff' %}
+        <a href="{% url 'staff_dashboard' %}">Dashboard</a>
+        <a href="{% url 'staff_profile' %}">Profile</a>
+        <a href="{% url 'staff_pending_students' %}">Approve Students</a>
+        <a href="{% url 'staff_attendance' %}">Student Attendance</a>
+        <a href="{% url 'staff_marks' %}">Marks</a>
+        <a href="{% url 'staff_notices' %}">Notices</a>
+    {% endif %}
+
+    <!-- STUDENT -->
+    {% if user.role == 'student' %}
+        <a href="{% url 'student_dashboard' %}">Dashboard</a>
+        <a href="{% url 'student_profile' %}">Profile</a>
+        <a href="{% url 'student_attendance' %}">Attendance</a>
+        <a href="{% url 'student_marks' %}">Marks</a>
+        <a href="{% url 'student_notices' %}">Notices</a>
+    {% endif %}
+
+    <a href="{% url 'logout' %}">Logout</a>
+
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+    {% block content %}
+    {% endblock %}
+
+</div>
+
+</body>
+</html>

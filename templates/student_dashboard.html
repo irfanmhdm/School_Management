@@ -1,0 +1,170 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    *{
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .dashboard-container{
+        padding: 35px;
+    }
+
+    /* Header */
+    .dashboard-header h2{
+        font-size: 42px;
+        font-weight: 700;
+        color: #111;
+        margin-bottom: 8px;
+    }
+
+    .dashboard-header p{
+        font-size: 18px;
+        color: #666;
+        margin-bottom: 30px;
+    }
+
+    /* Quote Section */
+    .quote-section{
+        background: linear-gradient(
+            135deg,
+            #1f1f1f,
+            #2d2d2d
+        );
+        border-radius: 30px;
+        padding: 45px;
+        color: white;
+        margin-bottom: 35px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.10);
+    }
+
+    .quote-section h3{
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .quote-section p{
+        color: #d1d5db;
+        font-size: 18px;
+        line-height: 1.8;
+        max-width: 850px;
+    }
+
+    .quote{
+        margin-top: 20px;
+        font-size: 20px;
+        font-style: italic;
+        color: #f3f4f6;
+        border-left: 4px solid #fff;
+        padding-left: 20px;
+    }
+
+    /* Cards */
+    .dashboard-cards{
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 25px;
+        margin-top: 20px;
+    }
+
+    .card-box{
+        background: white;
+        border-radius: 25px;
+        padding: 30px;
+        box-shadow: 0 6px 25px rgba(0,0,0,0.08);
+        transition: 0.3s ease;
+        border: 1px solid #eee;
+    }
+
+    .card-box:hover{
+        transform: translateY(-8px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+    }
+
+    .card-icon{
+        font-size: 40px;
+        margin-bottom: 15px;
+    }
+
+    .card-title{
+        font-size: 18px;
+        color: #777;
+        margin-bottom: 10px;
+    }
+
+    .card-value{
+        font-size: 26px;
+        font-weight: 700;
+        color: #111;
+    }
+
+    .card-desc{
+        color: #666;
+        margin-top: 10px;
+        font-size: 14px;
+    }
+
+</style>
+
+<div class="dashboard-container">
+
+    <!-- Header -->
+    <div class="dashboard-header">
+        <h2>Student Dashboard</h2>
+        <p>Welcome back, <strong>{{ user.username }}</strong> </p>
+    </div>
+
+    <!-- Quote Section -->
+    <div class="quote-section">
+
+        <h3>Hello, {{ user.username }} 🎓</h3>
+
+        <p>
+            Education is not only about marks and attendance.
+            It is about learning, growing, and becoming the best version of yourself.
+            Stay focused, stay curious, and success will follow.
+        </p>
+
+        <div class="quote">
+            “Success is the sum of small efforts repeated day in and day out.”
+        </div>
+
+    </div>
+
+    <!-- Cards -->
+    <div class="dashboard-cards">
+
+        <div class="card-box">
+            <div class="card-icon">📅</div>
+            <div class="card-title">Attendance</div>
+            <div class="card-value">View Attendance</div>
+            <div class="card-desc">
+                Track your monthly attendance records.
+            </div>
+        </div>
+
+        <div class="card-box">
+            <div class="card-icon">📚</div>
+            <div class="card-title">Marks</div>
+            <div class="card-value">Academic Results</div>
+            <div class="card-desc">
+                Check Internal 1, Internal 2 and exam marks.
+            </div>
+        </div>
+
+        <div class="card-box">
+            <div class="card-icon">📢</div>
+            <div class="card-title">Notices</div>
+            <div class="card-value">Latest Updates</div>
+            <div class="card-desc">
+                Stay updated with staff and admin notices.
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
